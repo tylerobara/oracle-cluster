@@ -2,7 +2,7 @@ traefik:
   image:
     registry: ghcr.io
     repository: 11notes/traefik
-    tag: 3.8.0@sha256:5aeee3dc0a64acaf1369adb1603c8ab0dfd0c30a0b26d89968614891cda5d504
+    tag: 3.8.2@sha256:5a187b1555c2f04b66f5b04859dd788da420ec67e7dc43647e6f27ca820aee97
 
   ingressRoute:
     dashboard:
