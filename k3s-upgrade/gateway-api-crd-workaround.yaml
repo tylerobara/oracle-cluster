@@ -1,0 +1,30 @@
+# Workaround for the gateway-api-crd HelmChart retry loop.
+#
+# Two things fight over this chart:
+#
+# 1) k3s-io/k3s#15097 / #15101: k3s >=1.37.3 bundles the gateway-api-crd HelmChart
+#    with takeOwnership:true + forceConflicts:true, and helm-controller can end up
+#    running `helm upgrade --server-side=false --force-conflicts=true`, which helm
+#    rejects. Pinning serverSide:true keeps SSA on regardless of takeOwnership.
+#
+# 2) Field-ownership conflict with ArgoCD: the envoy-gateway-crds app (gateway-crds-helm)
+#    renders the same safe-upgrades.gateway.networking.k8s.io ValidatingAdmissionPolicy /
+#    Binding, and argocd-controller owns .spec.matchConstraints / .spec.matchResources.
+#    With forceConflicts:false every upgrade fails with "conflict with argocd-controller"
+#    and the job churns. forceConflicts:true lets helm take those fields; both charts
+#    render identical specs, so ownership flipping is harmless.
+#
+# failurePolicy:retry MUST stay explicit: the HelmChartConfig CRD defaults it to
+# "reinstall", which would uninstall gateway-api-crd and delete every Gateway/HTTPRoute.
+#
+# Remove once a k3s release ships the upstream fix (k3s-io/klipper-helm#151) and the
+# envoy-gateway-crds app stops duplicating the safe-upgrades policies.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: true
+  serverSide: "true"
+  failurePolicy: retry
