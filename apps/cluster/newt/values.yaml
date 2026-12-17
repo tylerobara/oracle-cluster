@@ -4,7 +4,7 @@ newt:
       # explicit registry/repository so Renovate's helm-values manager can track the image
       registry: docker.io
       repository: fosrl/newt
-      tag: 1.15.0
+      tag: 1.22.2
       # digest: sha256:63d956c8fdee889255e441ec405193b47b1fd2d975b505492ec848a8007f4fc3
   newtInstances:
     - name: "oracle-cluster-tunnel"
