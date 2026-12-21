@@ -29,7 +29,7 @@ app-template:
         main:
           image:
             repository: 11notes/pocket-id
-            tag: 3.2.0@sha256:1a9ba444c7b3734ecfad7181cc60074efa811b892d1ca91512d16af00867740a
+            tag: 3.3.0@sha256:405878ce1d1db0624eb3080abcede47441ed6d7b8e9074b9c2f78c8c75868d63
             pullPolicy: IfNotPresent
           env:
             TZ: "America/New_York"
