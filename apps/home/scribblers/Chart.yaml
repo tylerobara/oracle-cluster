@@ -8,5 +8,5 @@ sources:
 dependencies:
   - name: app-template
     repository: oci://ghcr.io/bjw-s-labs/helm
-    version: 5.5.1
+    version: 5.5.2
     alias: scribblers
